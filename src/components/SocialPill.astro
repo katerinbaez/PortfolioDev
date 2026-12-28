@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types"
+type Props = HTMLAttributes<"a"> & { href: string; class?: string }
+const { href, class: className = "", ...rest } = Astro.props
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-magnetic
+  class:list={[
+    "chip px-4 py-2 text-sm transition-[border-color,box-shadow,transform] duration-300 hover:[transform:translateY(-2px)] hover:border-lavanda/60 hover:shadow-[0_10px_24px_-12px_rgb(var(--glow)/0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta dark:focus-visible:outline-lavanda [&_svg]:size-4",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</a>

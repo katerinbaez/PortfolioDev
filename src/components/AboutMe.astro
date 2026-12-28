@@ -1,0 +1,141 @@
+---
+import Sparkle from "./Sparkle.astro"
+import Experience from "./Experience.astro"
+
+const STATS = [
+  { value: 8, suffix: "+", label: "proyectos" },
+  { value: 2, suffix: "", label: "en empresa" },
+  { value: 20, suffix: "", label: "tecnologías" },
+]
+
+const VALUES = [
+  {
+    title: "Calidad en cada detalle",
+    text: "Código ordenado, interfaces pulidas y pruebas antes de entregar.",
+    path: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z",
+  },
+  {
+    title: "Aprender siempre",
+    text: "Cada proyecto es una excusa para dominar algo nuevo.",
+    path: "M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14M8 7h8M8 11h5",
+  },
+  {
+    title: "Desarrollo con apoyo de IA",
+    text: "Uso la IA como copiloto para crear más rápido, sin perder el criterio ni la calidad.",
+    path: "M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
+  },
+  {
+    title: "Impacto real",
+    text: "Software que resuelve problemas de personas y comunidades.",
+    path: "M12 21s-7.5-4.6-9.3-9.5C1.6 8.3 3.7 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.4 3.3 4.3 6.5C19.5 16.4 12 21 12 21z",
+  },
+]
+---
+
+<div class="grid grid-cols-1 gap-4 md:grid-cols-6">
+  <article class="soft-card spotlight reveal border-lavanda/20 dark:bg-indigo/55 p-7 sm:p-9 md:col-span-4 md:row-span-2" style="--d:0ms">
+    <span class="chip text-muted"><Sparkle size={10} color="var(--color-malva)" /> Mi historia</span>
+    <h3 class="mt-5 font-display text-3xl font-semibold tracking-tight break-words sm:text-4xl">
+      Construyo productos digitales con <span class="text-gradient">cuidado y propósito</span>.
+    </h3>
+    <div class="mt-5 space-y-4 leading-relaxed text-muted">
+      <p>
+        Soy Katerin, tecnóloga en Desarrollo de Sistemas Informáticos de las Unidades Tecnológicas de
+        Santander (UTS). Me encanta convertir ideas en experiencias claras, rápidas y agradables de usar.
+      </p>
+      <p>
+        En IMEBU trabajé dentro de un equipo de desarrollo en proyectos reales para la ciudad, donde
+        aprendí a colaborar, a escribir código pensado para durar y a escuchar a quienes usan lo que construimos.
+      </p>
+      <p>
+        Trabajo en web y móvil de punta a punta: desde la interfaz hasta las APIs y la base de datos.
+        Y sigo aprendiendo cada día, porque la tecnología cambia y a mí me gusta crecer con ella.
+      </p>
+      <p>
+        También integro la inteligencia artificial en mi forma de trabajar: me apoyo en asistentes de IA para
+        investigar, prototipar más rápido, revisar código y documentar, siempre con criterio propio, validando
+        cada resultado y cuidando la calidad de lo que entrego.
+      </p>
+    </div>
+  </article>
+
+  <article class="soft-card spotlight reveal border-lavanda/20 dark:bg-indigo/55 p-7 md:col-span-2 md:row-span-2" style="--d:120ms">
+    <h3 class="font-display text-2xl font-semibold tracking-tight">Lo que me mueve</h3>
+    <ul class="mt-5 space-y-5">
+      {
+        VALUES.map((v) => (
+          <li class="flex gap-3">
+            <span class="grid size-10 shrink-0 place-items-center rounded-2xl border border-lavanda/25 bg-lavanda/10 text-violeta dark:bg-noche/50 dark:text-lavanda">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={v.path} />
+              </svg>
+            </span>
+            <div>
+              <p class="font-semibold">{v.title}</p>
+              <p class="mt-0.5 text-sm leading-relaxed text-muted">{v.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+
+  {
+    STATS.map((s, i) => (
+      <article class="soft-card spotlight reveal border-lavanda/20 dark:bg-indigo/55 p-7 md:col-span-2" style={`--d:${200 + i * 100}ms`}>
+        <p class="font-display text-6xl font-semibold tracking-tight">
+          <span class="text-gradient" data-count={s.value} data-suffix={s.suffix}>
+            {s.value}
+            {s.suffix}
+          </span>
+        </p>
+        <p class="mt-2 text-sm font-medium text-muted">{s.label}</p>
+      </article>
+    ))
+  }
+
+  <article class="soft-card spotlight reveal border-lavanda/20 dark:bg-indigo/55 flex items-center justify-center gap-3 p-6 text-center sm:gap-4 sm:p-8 md:col-span-6" style="--d:500ms">
+    <Sparkle size={20} color="var(--color-lavanda)" twinkle class="max-sm:hidden" />
+    <blockquote class="min-w-0 font-display text-[clamp(1.6rem,7vw,2.25rem)] break-words font-semibold tracking-tight">
+      “Código limpio, <span class="text-gradient">diseño con alma</span>.”
+    </blockquote>
+    <Sparkle size={14} color="var(--color-mango)" twinkle class="max-sm:hidden [animation-delay:-1.5s]" />
+  </article>
+</div>
+
+<Experience />
+
+<script>
+  function initCount() {
+    const els = document.querySelectorAll<HTMLElement>("[data-count]:not([data-counted])")
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduce || !("IntersectionObserver" in window)) return
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const el = entry.target as HTMLElement
+          obs.unobserve(el)
+          const end = Number(el.dataset.count)
+          const suffix = el.dataset.suffix ?? ""
+          const t0 = performance.now()
+          const dur = 1400
+          const tick = (t: number) => {
+            const p = Math.min(1, (t - t0) / dur)
+            const eased = 1 - Math.pow(1 - p, 3)
+            el.textContent = `${Math.round(end * eased)}${suffix}`
+            if (p < 1) requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        }
+      },
+      { threshold: 0.4 },
+    )
+    els.forEach((el) => {
+      el.dataset.counted = "1"
+      io.observe(el)
+    })
+  }
+  initCount()
+  document.addEventListener("astro:page-load", initCount)
+</script>

@@ -1,0 +1,213 @@
+@import "devicon/devicon.min.css";
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ————————————————————————————————————————————
+   MOONLIGHT SAKURA — noche oriental: luna, montañas con niebla, cerezos
+   lavanda, faroles cálidos, pagodas, nubes. Serif elegante + sans moderna.
+   (Histórico: AURORA SEOUL — base del 1er estilo (ciruela, degradado rosa→violeta→mango,
+   auroras) refinada con estética coreana: limpia, luminosa, suave,
+   bento redondeado, botones "jelly" brillantes, destellos ✦ sutiles.
+   Sin palabras en coreano. Intensidad moderada (nada exagerado).
+   ———————————————————————————————————————————— */
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  --animate-petal: petal 14s linear infinite;
+  --animate-lantern: lantern 4s ease-in-out infinite;
+
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+}
+
+/* Paleta semántica: cambia por completo según el tema
+   (claro = SAKURA BLOOM rosado · oscuro = MOONLIGHT SAKURA morado). */
+@theme inline {
+  --color-noche: var(--c-noche);
+  --color-ciruela: var(--c-noche);
+  --color-indigo: var(--c-indigo);
+  --color-lavanda: var(--c-lavanda);
+  --color-violeta: var(--c-violeta);
+  --color-malva: var(--c-malva);
+  --color-luna: var(--c-luna);
+  --color-mango: var(--c-farol);
+  --color-rosa: var(--c-malva);
+  --color-menta: var(--c-lavanda);
+  --color-cielo: var(--c-cielo);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+}
+
+:root {
+  /* SAKURA BLOOM (modo diurno) */
+  --c-noche: #342b32;    /* texto oscuro / superficies oscuras */
+  --c-indigo: #9d405b;   /* vino suave */
+  --c-lavanda: #e8a1ad;  /* rosa empolvado */
+  --c-violeta: #d95775;  /* rosa cereza */
+  --c-malva: #9d405b;    /* vino suave */
+  --c-luna: #fff5ed;     /* crema */
+  --c-farol: #f0a35e;
+  --c-cielo: #f3c6cf;
+  --glow: 217 87 117;    /* rgb del brillo */
+  --grad-text: linear-gradient(110deg, #9d405b, #d95775 45%, #e8a1ad 80%, #9d405b);
+  --grad-brand: linear-gradient(135deg, #9d405b, #d95775 55%, #e8a1ad);
+  --grad-jelly: linear-gradient(120deg, #d95775, #e8a1ad);
+  --bg: #fff5ed;
+  --fg: #342b32;
+  --muted: #6e5560;
+  --card: rgb(255 255 255 / 0.6);
+  --line: rgb(157 64 91 / 0.16);
+  --aurora-opacity: 0.3;
+  color-scheme: light;
+}
+.dark {
+  /* MOONLIGHT SAKURA (modo nocturno) */
+  --c-noche: #22213d;
+  --c-indigo: #343052;
+  --c-lavanda: #a78bca;
+  --c-violeta: #8054c7;
+  --c-malva: #c49abf;
+  --c-luna: #f8ebdd;
+  --c-farol: #f2c38b;
+  --c-cielo: #b9b2e6;
+  --glow: 167 139 202;
+  --grad-text: linear-gradient(110deg, #f8ebdd, #a78bca 40%, #c49abf 70%, #f8ebdd);
+  --grad-brand: linear-gradient(135deg, #343052, #8054c7 55%, #a78bca);
+  --grad-jelly: linear-gradient(120deg, #8054c7, #a78bca);
+  --bg: #22213d;
+  --fg: #f8ebdd;
+  --muted: #c9bfd8;
+  --card: rgb(52 48 82 / 0.55);
+  --line: rgb(167 139 202 / 0.22);
+  --aurora-opacity: 0.45;
+  color-scheme: dark;
+}
+/* Transición suave entre temas */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .5s ease, color .5s ease, border-color .5s ease, fill .5s ease, stroke .5s ease, box-shadow .5s ease, opacity .5s ease !important;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; }
+body { overflow-x: clip; }
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  letter-spacing: -0.01em;
+  transition: background-color 0.4s, color 0.4s;
+}
+::selection { background: var(--color-lavanda); color: var(--color-noche); }
+h1, h2, h3, .font-display { font-weight: 600; letter-spacing: -0.005em; }
+
+@layer components {
+/* Texto con degradado de marca */
+.text-gradient {
+  background: var(--grad-text);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+.bg-brand { background-image: var(--grad-brand); }
+
+/* Tarjeta suave (bento) */
+.soft-card {
+  @apply rounded-[1.75rem];
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 20px 50px -30px rgb(var(--glow) / 0.25);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+}
+.soft-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 30px 60px -28px rgb(var(--glow) / 0.35);
+}
+
+/* Brillo que sigue al cursor (script global fija --x/--y) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--glow) / 0.14), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Botón "jelly": brillante, redondo, con reflejo */
+.jelly {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-white;
+  background-image: var(--grad-jelly);
+  box-shadow: 0 10px 30px -10px rgb(var(--glow) / 0.6), inset 0 -3px 0 rgb(0 0 0 / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.35);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+}
+.jelly::after {
+  content: ""; position: absolute; left: 14%; right: 14%; top: 4px; height: 40%;
+  border-radius: 999px; background: rgb(255 255 255 / 0.28); pointer-events: none;
+}
+.jelly:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 16px 40px -12px rgb(var(--glow) / 0.75), inset 0 -3px 0 rgb(0 0 0 / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.35); }
+.jelly:active { transform: scale(0.97); }
+
+/* Etiqueta pill suave */
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Grano sutil */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+}
+
+/* Iconos monocromos de devicon (negros) visibles en ambos temas */
+.devicon-github-original.colored, .devicon-express-original.colored, .devicon-nextjs-plain.colored { color: var(--fg) !important; }
+
+@keyframes petal {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translate3d(var(--dx, 12vw), 110vh, 0) rotate(var(--dr, 540deg)); opacity: 0; }
+}
+@keyframes lantern {
+  0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 10px rgb(242 195 139 / 0.5)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 22px rgb(242 195 139 / 0.85)); }
+}
+@keyframes shine { to { background-position: 220% center; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6vw, -5vh) scale(1.12); }
+  66% { transform: translate(-5vw, 4vh) scale(0.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

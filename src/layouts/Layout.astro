@@ -1,22 +1,162 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "@fontsource/cormorant-garamond/500.css"
+import "@fontsource/cormorant-garamond/600.css"
+import "@fontsource/cormorant-garamond/500-italic.css"
+import "../styles/global.css"
+import { ClientRouter } from "astro:transitions"
+import Header from "../components/Header.astro"
+import Footer from "../components/Footer.astro"
+import NightScene from "../components/NightScene.astro"
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="theme-color" content="#22213d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <ClientRouter />
+    <script is:inline>
+      ;(() => {
+        const apply = () => {
+          let theme = null
+          try { theme = localStorage.getItem("theme") } catch (e) {}
+          const dark = document.documentElement.classList.toggle("dark", theme !== "light")
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", dark ? "#22213d" : "#fff5ed")
+        }
+        apply()
+        document.addEventListener("astro:after-swap", apply)
+        new MutationObserver(() => {
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", document.documentElement.classList.contains("dark") ? "#22213d" : "#fff5ed")
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+      })()
+    </script>
+  </head>
+  <body id="top" class="grain overflow-x-clip">
+    <a
+      href="#contenido"
+      class="jelly sr-only text-sm focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+    >
+      Saltar al contenido
+    </a>
+
+    <NightScene />
+
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      let observer: IntersectionObserver | undefined
+      let cleanups: Array<() => void> = []
+
+      const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+      const coarse = () => matchMedia("(pointer: coarse)").matches
+      const SETTLE = "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+
+      function on<K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) {
+        el.addEventListener(type, fn as EventListener)
+        cleanups.push(() => el.removeEventListener(type, fn as EventListener))
+      }
+
+      function initReveal() {
+        observer?.disconnect()
+        const els = document.querySelectorAll<HTMLElement>(".reveal:not(.in)")
+        if (reduced() || !("IntersectionObserver" in window)) {
+          els.forEach((el) => el.classList.add("in"))
+          return
+        }
+        observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in")
+                obs.unobserve(entry.target)
+              }
+            }
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -5% 0px" },
+        )
+        els.forEach((el) => observer!.observe(el))
+      }
+
+      function initSpotlight() {
+        document.querySelectorAll<HTMLElement>(".spotlight").forEach((el) => {
+          on(el, "pointermove", (e) => {
+            const r = el.getBoundingClientRect()
+            el.style.setProperty("--x", `${e.clientX - r.left}px`)
+            el.style.setProperty("--y", `${e.clientY - r.top}px`)
+          })
+        })
+      }
+
+      function initMagnetic() {
+        const MAX = 6
+        document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
+          on(el, "pointermove", (e) => {
+            if (e.pointerType !== "mouse") return
+            const r = el.getBoundingClientRect()
+            const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * MAX
+            const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * MAX
+            const c = (v: number) => Math.max(-MAX, Math.min(MAX, v)).toFixed(2)
+            el.style.transition = "translate 0.2s ease-out"
+            el.style.translate = `${c(dx)}px ${c(dy)}px`
+          })
+          on(el, "pointerleave", () => {
+            el.style.transition = "translate 0.6s cubic-bezier(0.22, 1, 0.36, 1)"
+            el.style.translate = ""
+          })
+        })
+      }
+
+      function initTilt() {
+        const MAX = 6
+        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+          on(el, "pointermove", (e) => {
+            if (e.pointerType !== "mouse") return
+            const r = el.getBoundingClientRect()
+            const px = (e.clientX - r.left) / r.width - 0.5
+            const py = (e.clientY - r.top) / r.height - 0.5
+            el.style.transition = "transform 0.15s ease-out"
+            el.style.transform = `perspective(1000px) rotateX(${(-py * MAX * 2).toFixed(2)}deg) rotateY(${(px * MAX * 2).toFixed(2)}deg)`
+          })
+          on(el, "pointerleave", () => {
+            el.style.transition = SETTLE
+            el.style.transform = ""
+          })
+        })
+      }
+
+      function initInteractions() {
+        cleanups.forEach((fn) => fn())
+        cleanups = []
+        initReveal()
+        if (reduced() || coarse()) return
+        initSpotlight()
+        initMagnetic()
+        initTilt()
+      }
+
+      document.addEventListener("astro:page-load", initInteractions)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,424 @@
+---
+// Fondo decorativo por tema (dos grupos excluyentes, fundido de 0.6 s):
+// - .scene-day   → SAKURA BLOOM (claro): cielo cálido, sol suave, cerezos rosados,
+//                  pagodas en silueta sobre colinas beige, faroles, nubes crema y pétalos rosados.
+// - .scene-night → MOONLIGHT SAKURA (oscuro): cielo, luna, nubes, montañas con niebla,
+//                  pagodas, rama de cerezo, faroles y pétalos. Todo SVG/CSS inline.
+const rand = (seed: number) => {
+  const x = Math.sin(seed * 9301 + 49297) * 233280
+  return x - Math.floor(x)
+}
+const stars = Array.from({ length: 40 }, (_, i) => ({
+  left: (rand(i + 1) * 100).toFixed(2),
+  top: (rand(i + 101) * 58).toFixed(2),
+  size: (1 + rand(i + 201) * 1.8).toFixed(1),
+  delay: (rand(i + 301) * 5).toFixed(2),
+  dur: (2.5 + rand(i + 401) * 3.5).toFixed(2),
+}))
+const petals = Array.from({ length: 14 }, (_, i) => ({
+  left: (3 + rand(i + 501) * 94).toFixed(1),
+  size: Math.round(8 + rand(i + 601) * 6),
+  delay: (-rand(i + 701) * 22).toFixed(1),
+  dur: (12 + rand(i + 801) * 10).toFixed(1),
+  dx: `${Math.round(-8 + rand(i + 901) * 22)}vw`,
+  dr: `${Math.round(280 + rand(i + 1001) * 420)}deg`,
+  tone: i % 3,
+  alt: i % 2 === 1,
+}))
+const blossoms = [
+  [118, 62, 1], [176, 98, 0.85], [232, 70, 1.1], [290, 128, 0.8], [62, 120, 0.9],
+  [205, 150, 0.75], [330, 86, 0.95], [150, 30, 0.7], [262, 32, 0.65],
+] as const
+
+const CLOUD_A = "M10 70 Q40 70 52 56 Q46 38 62 32 Q80 26 88 42 Q92 52 82 54 Q74 54 76 46 M88 42 Q100 18 128 20 Q156 22 160 46 Q172 30 192 36 Q212 44 206 62 Q228 58 248 64 Q270 70 290 70 Z"
+const CLOUD_B = "M20 72 Q48 72 60 58 Q56 40 74 36 Q94 32 100 50 M100 50 Q112 24 142 28 Q170 32 170 54 Q190 44 210 52 Q226 60 222 70 Q252 70 280 72 Z"
+const CLOUD_C = "M30 70 Q60 70 70 56 Q68 40 86 38 Q104 38 108 54 Q122 34 148 38 Q172 44 170 62 Q200 64 270 70 Z"
+const M_FAR = "M0 170 L90 120 L150 140 L250 70 L320 118 L400 96 L470 128 L560 60 L640 112 L720 92 L800 130 L900 54 L980 104 L1060 86 L1150 128 L1240 66 L1320 110 L1440 88 V320 H0 Z"
+const M_MID = "M0 220 L120 160 L190 186 L300 118 L360 150 L430 132 L520 190 L640 140 L700 162 L780 120 L840 150 L960 110 L1040 160 L1130 134 L1220 176 L1320 128 L1440 170 V320 H0 Z"
+const M_NEAR = "M0 268 L100 232 L170 250 L280 206 L370 244 L470 222 L560 258 L680 214 L780 246 L880 226 L990 262 L1100 218 L1200 248 L1300 228 L1440 252 V320 H0 Z"
+// Colinas suaves (día)
+const H_FAR = "M0 180 C160 120 300 150 440 128 C600 104 720 150 880 120 C1040 92 1200 140 1440 110 V320 H0 Z"
+const H_MID = "M0 222 C140 180 280 200 420 178 C560 156 700 196 860 172 C1020 150 1180 190 1440 164 V320 H0 Z"
+const H_NEAR = "M0 270 C160 238 320 256 480 240 C640 224 800 258 960 242 C1120 226 1280 252 1440 238 V320 H0 Z"
+---
+
+<div aria-hidden="true" class="night-scene pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <!-- ═══════════ SAKURA BLOOM (modo claro) ═══════════ -->
+  <div class="scene scene-day absolute inset-0">
+    <div class="sky absolute inset-0"></div>
+    <div class="decor absolute inset-0">
+      <!-- Sol / halo cálido -->
+      <div data-moon class="sun-wrap absolute top-[9vh] right-[7vw] size-[clamp(110px,16vw,220px)]">
+        <div class="sun-halo absolute -inset-[70%] rounded-full"></div>
+        <svg class="sun relative size-full" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="ns-sun" cx="45%" cy="42%" r="60%">
+              <stop offset="0%" stop-color="#fff1ea" />
+              <stop offset="70%" stop-color="#ffe3d6" />
+              <stop offset="100%" stop-color="#fbd6c8" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="url(#ns-sun)" />
+        </svg>
+      </div>
+
+      <!-- Nubes orientales (crema / rosa pálido) -->
+      <svg class="cloud cloud-a absolute top-[16vh] left-[8vw] w-[clamp(160px,22vw,300px)]" viewBox="0 0 300 90">
+        <path d={CLOUD_A} />
+        <path class="swirl" d="M128 48 Q128 36 140 38 Q148 42 142 50 Q136 54 134 48" />
+        <path class="swirl" d="M196 58 Q194 48 204 48 Q210 52 204 58" />
+      </svg>
+      <svg class="cloud cloud-b absolute top-[42vh] right-[4vw] w-[clamp(140px,18vw,240px)]" viewBox="0 0 300 90">
+        <path d={CLOUD_B} />
+        <path class="swirl" d="M140 52 Q140 42 150 44 Q156 48 150 54" />
+        <path class="swirl" d="M74 54 Q72 46 80 46 Q86 50 80 55" />
+      </svg>
+      <svg class="cloud cloud-c absolute top-[30vh] left-[38vw] hidden w-[clamp(120px,14vw,200px)] md:block" viewBox="0 0 300 90">
+        <path d={CLOUD_C} />
+        <path class="swirl" d="M146 54 Q146 46 154 48 Q158 52 153 56" />
+      </svg>
+
+      <!-- Rama de cerezo rosada -->
+      <svg class="branch absolute top-0 left-0 w-[clamp(200px,30vw,420px)]" viewBox="0 0 380 200">
+        <path class="wood" d="M-10 8 Q70 30 130 56 Q190 82 250 82 Q300 82 345 96" stroke-width="7" />
+        <path class="wood" d="M130 56 Q170 100 210 150" stroke-width="4" />
+        <path class="wood" d="M60 28 Q70 80 62 118" stroke-width="3.5" />
+        <path class="wood" d="M250 82 Q262 50 262 30" stroke-width="3" />
+        <path class="wood" d="M190 78 Q160 40 150 26" stroke-width="2.5" />
+        {blossoms.map(([x, y, s], i) => (
+          <g transform={`translate(${x} ${y}) scale(${s}) rotate(${i * 23})`}>
+            {[0, 72, 144, 216, 288].map((r) => (
+              <ellipse class={i % 2 ? "petal-b" : "petal-a"} cx="0" cy="-8" rx="6" ry="9" transform={`rotate(${r})`} />
+            ))}
+            <circle r="3" class="bloom-core" />
+          </g>
+        ))}
+      </svg>
+
+      <!-- Faroles cálidos -->
+      <div class="lantern-swing lantern-l absolute top-0 left-[4vw] hidden sm:block">
+        <svg class="animate-lantern w-[clamp(34px,4vw,54px)]" viewBox="0 0 60 150">
+          <defs>
+            <linearGradient id="ns-lantern-day" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8c9a0" />
+              <stop offset="100%" stop-color="#f0a35e" />
+            </linearGradient>
+          </defs>
+          <line x1="30" y1="0" x2="30" y2="42" class="cord" />
+          <rect x="18" y="40" width="24" height="7" rx="2" class="cap" />
+          <ellipse cx="30" cy="74" rx="26" ry="28" fill="url(#ns-lantern-day)" />
+          <path d="M30 46 Q14 74 30 102 M30 46 Q46 74 30 102" class="rib" />
+          <rect x="18" y="100" width="24" height="7" rx="2" class="cap" />
+          <path d="M30 107 V116 M24 116 h12 l-2 30 h-8 Z" class="tassel" />
+        </svg>
+      </div>
+      <div class="lantern-swing lantern-r absolute top-0 right-[3vw] hidden sm:block">
+        <svg class="animate-lantern w-[clamp(28px,3.2vw,44px)]" viewBox="0 0 60 190" style="animation-delay:-2s">
+          <line x1="30" y1="0" x2="30" y2="82" class="cord" />
+          <rect x="18" y="80" width="24" height="7" rx="2" class="cap" />
+          <ellipse cx="30" cy="114" rx="26" ry="28" fill="url(#ns-lantern-day)" />
+          <path d="M30 86 Q14 114 30 142 M30 86 Q46 114 30 142" class="rib" />
+          <rect x="18" y="140" width="24" height="7" rx="2" class="cap" />
+          <path d="M30 147 V156 M24 156 h12 l-2 30 h-8 Z" class="tassel" />
+        </svg>
+      </div>
+
+      <!-- Colinas beige y pagodas en silueta suave -->
+      <div class="mountains absolute inset-x-0 bottom-0 h-[clamp(180px,38vh,380px)]">
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="m-far" d={H_FAR} />
+        </svg>
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+          <path class="m-mid" d={H_MID} />
+          <g class="pagoda pagoda-a" transform="translate(960 170)">
+            <rect x="-3" y="-62" width="6" height="16" />
+            <path d="M-26 -44 Q0 -54 26 -44 L20 -40 H-20 Z" />
+            <rect x="-14" y="-40" width="28" height="12" />
+            <path d="M-34 -26 Q0 -38 34 -26 L26 -22 H-26 Z" />
+            <rect x="-18" y="-22" width="36" height="12" />
+            <path d="M-42 -8 Q0 -22 42 -8 L32 -4 H-32 Z" />
+            <rect x="-22" y="-4" width="44" height="10" />
+          </g>
+          <g class="pagoda pagoda-b" transform="translate(300 184) scale(0.7)">
+            <rect x="-3" y="-50" width="6" height="14" />
+            <path d="M-26 -34 Q0 -44 26 -34 L20 -30 H-20 Z" />
+            <rect x="-14" y="-30" width="28" height="12" />
+            <path d="M-36 -16 Q0 -30 36 -16 L28 -12 H-28 Z" />
+            <rect x="-18" y="-12" width="36" height="14" />
+          </g>
+          <!-- Torii -->
+          <g class="pagoda pagoda-b" transform="translate(620 176)">
+            <path d="M-34 -36 Q0 -42 34 -36 L32 -31 H-32 Z" />
+            <rect x="-26" y="-26" width="52" height="4" />
+            <rect x="-22" y="-31" width="5" height="33" />
+            <rect x="17" y="-31" width="5" height="33" />
+          </g>
+        </svg>
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="m-near" d={H_NEAR} />
+        </svg>
+      </div>
+
+      <!-- Pétalos rosados -->
+      {petals.map((p) => (
+        <span
+          class:list={["sakura-petal animate-petal absolute -top-[5vh]", `tone-${p.tone}`, p.alt && "alt"]}
+          style={`left:${p.left}%;width:${p.size}px;height:${p.size}px;animation-delay:${p.delay}s;animation-duration:${p.dur}s;--dx:${p.dx};--dr:${p.dr}`}
+        ></span>
+      ))}
+    </div>
+  </div>
+
+  <!-- ═══════════ MOONLIGHT SAKURA (modo oscuro) ═══════════ -->
+  <div class="scene scene-night absolute inset-0">
+    <div class="sky absolute inset-0"></div>
+    <div class="decor absolute inset-0">
+      <!-- Estrellas -->
+      <div class="stars absolute inset-0">
+        {stars.map((s) => (
+          <span
+            class="star absolute rounded-full"
+            style={`left:${s.left}%;top:${s.top}%;width:${s.size}px;height:${s.size}px;animation-delay:${s.delay}s;animation-duration:${s.dur}s`}
+          ></span>
+        ))}
+      </div>
+
+      <!-- Luna llena -->
+      <div data-moon class="moon-wrap absolute top-[9vh] right-[7vw] size-[clamp(120px,18vw,240px)]">
+        <div class="moon-halo absolute -inset-[70%] rounded-full"></div>
+        <svg class="moon relative size-full" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="ns-moon" cx="40%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#fffaf3" />
+              <stop offset="60%" stop-color="#f8ebdd" />
+              <stop offset="100%" stop-color="#e6d3c6" />
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="url(#ns-moon)" />
+          <g class="moon-tex">
+            <circle cx="72" cy="78" r="16" />
+            <circle cx="128" cy="112" r="22" />
+            <circle cx="96" cy="144" r="10" />
+            <circle cx="140" cy="66" r="8" />
+            <ellipse cx="62" cy="122" rx="12" ry="8" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Nubes orientales -->
+      <svg class="cloud cloud-a absolute top-[16vh] left-[8vw] w-[clamp(160px,22vw,300px)]" viewBox="0 0 300 90">
+        <path d={CLOUD_A} />
+        <path class="swirl" d="M128 48 Q128 36 140 38 Q148 42 142 50 Q136 54 134 48" />
+        <path class="swirl" d="M196 58 Q194 48 204 48 Q210 52 204 58" />
+      </svg>
+      <svg class="cloud cloud-b absolute top-[42vh] right-[4vw] w-[clamp(140px,18vw,240px)]" viewBox="0 0 300 90">
+        <path d={CLOUD_B} />
+        <path class="swirl" d="M140 52 Q140 42 150 44 Q156 48 150 54" />
+        <path class="swirl" d="M74 54 Q72 46 80 46 Q86 50 80 55" />
+      </svg>
+      <svg class="cloud cloud-c absolute top-[30vh] left-[38vw] hidden w-[clamp(120px,14vw,200px)] md:block" viewBox="0 0 300 90">
+        <path d={CLOUD_C} />
+        <path class="swirl" d="M146 54 Q146 46 154 48 Q158 52 153 56" />
+      </svg>
+
+      <!-- Rama de cerezo -->
+      <svg class="branch absolute top-0 left-0 w-[clamp(200px,30vw,420px)]" viewBox="0 0 380 200">
+        <path class="wood" d="M-10 8 Q70 30 130 56 Q190 82 250 82 Q300 82 345 96" stroke-width="7" />
+        <path class="wood" d="M130 56 Q170 100 210 150" stroke-width="4" />
+        <path class="wood" d="M60 28 Q70 80 62 118" stroke-width="3.5" />
+        <path class="wood" d="M250 82 Q262 50 262 30" stroke-width="3" />
+        <path class="wood" d="M190 78 Q160 40 150 26" stroke-width="2.5" />
+        {blossoms.map(([x, y, s], i) => (
+          <g transform={`translate(${x} ${y}) scale(${s}) rotate(${i * 23})`}>
+            {[0, 72, 144, 216, 288].map((r) => (
+              <ellipse class={i % 2 ? "petal-b" : "petal-a"} cx="0" cy="-8" rx="6" ry="9" transform={`rotate(${r})`} />
+            ))}
+            <circle r="3" class="bloom-core" />
+          </g>
+        ))}
+      </svg>
+
+      <!-- Faroles -->
+      <div class="lantern-swing lantern-l absolute top-0 left-[4vw] hidden sm:block">
+        <svg class="animate-lantern w-[clamp(34px,4vw,54px)]" viewBox="0 0 60 150">
+          <defs>
+            <linearGradient id="ns-lantern" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f2c38b" />
+              <stop offset="100%" stop-color="#e29a5c" />
+            </linearGradient>
+          </defs>
+          <line x1="30" y1="0" x2="30" y2="42" class="cord" />
+          <rect x="18" y="40" width="24" height="7" rx="2" class="cap" />
+          <ellipse cx="30" cy="74" rx="26" ry="28" fill="url(#ns-lantern)" />
+          <path d="M30 46 Q14 74 30 102 M30 46 Q46 74 30 102" class="rib" />
+          <rect x="18" y="100" width="24" height="7" rx="2" class="cap" />
+          <path d="M30 107 V116 M24 116 h12 l-2 30 h-8 Z" class="tassel" />
+        </svg>
+      </div>
+      <div class="lantern-swing lantern-r absolute top-0 right-[3vw] hidden sm:block">
+        <svg class="animate-lantern w-[clamp(28px,3.2vw,44px)]" viewBox="0 0 60 190" style="animation-delay:-2s">
+          <line x1="30" y1="0" x2="30" y2="82" class="cord" />
+          <rect x="18" y="80" width="24" height="7" rx="2" class="cap" />
+          <ellipse cx="30" cy="114" rx="26" ry="28" fill="url(#ns-lantern)" />
+          <path d="M30 86 Q14 114 30 142 M30 86 Q46 114 30 142" class="rib" />
+          <rect x="18" y="140" width="24" height="7" rx="2" class="cap" />
+          <path d="M30 147 V156 M24 156 h12 l-2 30 h-8 Z" class="tassel" />
+        </svg>
+      </div>
+
+      <!-- Montañas, niebla y pagodas -->
+      <div class="mountains absolute inset-x-0 bottom-0 h-[clamp(180px,38vh,380px)]">
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="m-far" d={M_FAR} />
+        </svg>
+        <div class="fog fog-1 absolute inset-x-0 top-[34%] h-[22%]"></div>
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+          <path class="m-mid" d={M_MID} />
+          <!-- Pagoda grande -->
+          <g class="pagoda" transform="translate(960 110)">
+            <rect x="-3" y="-62" width="6" height="16" />
+            <path d="M-26 -44 Q0 -54 26 -44 L20 -40 H-20 Z" />
+            <rect x="-14" y="-40" width="28" height="12" />
+            <path d="M-34 -26 Q0 -38 34 -26 L26 -22 H-26 Z" />
+            <rect x="-18" y="-22" width="36" height="12" />
+            <path d="M-42 -8 Q0 -22 42 -8 L32 -4 H-32 Z" />
+            <rect x="-22" y="-4" width="44" height="10" />
+          </g>
+          <!-- Pagoda pequeña -->
+          <g class="pagoda" transform="translate(300 118) scale(0.7)">
+            <rect x="-3" y="-50" width="6" height="14" />
+            <path d="M-26 -34 Q0 -44 26 -34 L20 -30 H-20 Z" />
+            <rect x="-14" y="-30" width="28" height="12" />
+            <path d="M-36 -16 Q0 -30 36 -16 L28 -12 H-28 Z" />
+            <rect x="-18" y="-12" width="36" height="14" />
+          </g>
+        </svg>
+        <div class="fog fog-2 absolute inset-x-0 top-[56%] h-[20%]"></div>
+        <svg class="absolute inset-0 size-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path class="m-near" d={M_NEAR} />
+        </svg>
+        <div class="fog fog-3 absolute inset-x-0 bottom-0 h-[16%]"></div>
+      </div>
+
+      <!-- Pétalos -->
+      {petals.map((p) => (
+        <span
+          class:list={["sakura-petal animate-petal absolute -top-[5vh]", `tone-${p.tone}`, p.alt && "alt"]}
+          style={`left:${p.left}%;width:${p.size}px;height:${p.size}px;animation-delay:${p.delay}s;animation-duration:${p.dur}s;--dx:${p.dx};--dr:${p.dr}`}
+        ></span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ── Fundido entre escenas (0.6 s) ── */
+  .scene { transition: opacity 0.6s ease; }
+  :global(html.theme-anim) .scene { transition: opacity 0.6s ease !important; }
+  .scene-day { opacity: 1; }
+  .scene-night { opacity: 0; }
+  :global(html.dark) .scene-day { opacity: 0; }
+  :global(html.dark) .scene-night { opacity: 1; }
+
+  /* ── Elementos comunes ── */
+  .cloud path { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cloud .swirl { fill: none; }
+  .cloud-a { animation: ns-cloud 46s ease-in-out infinite alternate; }
+  .cloud-b { animation: ns-cloud 58s ease-in-out infinite alternate-reverse; }
+  .cloud-c { animation: ns-cloud 52s ease-in-out infinite alternate; animation-delay: -20s; }
+  .wood { fill: none; stroke-linecap: round; }
+  .lantern-swing { transform-origin: top center; animation: ns-swing 6s ease-in-out infinite; }
+  .lantern-r { animation-duration: 7.5s; animation-delay: -3s; }
+  .cord { stroke-width: 1.5; }
+  .rib { fill: none; stroke-width: 1.4; }
+  .tassel { stroke-width: 1.5; }
+  .sakura-petal { border-radius: 80% 0 / 80% 0; opacity: 0; }
+  .sun-wrap, .moon-wrap { will-change: transform; }
+
+  /* ── SAKURA BLOOM (claro) ── */
+  .scene-day .sky { background: linear-gradient(180deg, #fff5ed 0%, #fbe6e0 55%, #ead8c8 100%); }
+  .scene-day .sun-wrap { opacity: 0.85; }
+  .scene-day .sun-halo { background: radial-gradient(circle, rgb(255 227 214 / 0.7) 0%, rgb(232 161 173 / 0.18) 35%, transparent 65%); }
+  .scene-day .sun { filter: drop-shadow(0 0 26px rgb(232 161 173 / 0.3)) drop-shadow(0 0 54px rgb(255 227 214 / 0.5)); }
+  .scene-day .cloud path { fill: rgb(255 245 237 / 0.7); stroke: rgb(232 161 173 / 0.45); }
+  .scene-day .m-far { fill: #f3e4d8; }
+  .scene-day .m-mid { fill: #ead8c8; }
+  .scene-day .m-near { fill: #e4cfbf; }
+  .scene-day .pagoda-a { fill: #d9a7a0; opacity: 0.5; }
+  .scene-day .pagoda-b { fill: #c98a8f; opacity: 0.4; }
+  .scene-day .branch { opacity: 0.85; filter: drop-shadow(0 4px 10px rgb(157 64 91 / 0.12)); }
+  .scene-day .wood { stroke: #8a5a5f; }
+  .scene-day .petal-a { fill: #e8a1ad; opacity: 0.92; }
+  .scene-day .petal-b { fill: #d95775; opacity: 0.85; }
+  .scene-day .bloom-core { fill: #9d405b; }
+  .scene-day .lantern-swing { opacity: 0.6; }
+  .scene-day .cord { stroke: #b98a86; }
+  .scene-day .cap { fill: #9d405b; }
+  .scene-day .rib { stroke: rgb(157 64 91 / 0.3); }
+  .scene-day .tassel { fill: #d95775; stroke: #d95775; }
+  .scene-day .tone-0 { background: linear-gradient(135deg, #f3c6cf, #e8a1ad); }
+  .scene-day .tone-1 { background: linear-gradient(135deg, #e8a1ad, #d95775); }
+  .scene-day .tone-2 { background: linear-gradient(135deg, #fbdde2, #e8a1ad); }
+
+  /* ── MOONLIGHT SAKURA (oscuro) ── */
+  .scene-night .sky { background: linear-gradient(180deg, #1b1a33 0%, #22213d 55%, #343052 100%); }
+  .star {
+    background: #f8ebdd;
+    opacity: 0.9;
+    box-shadow: 0 0 4px #f8ebdd;
+    animation: ns-twinkle 4s ease-in-out infinite;
+  }
+  .moon-wrap { opacity: 1; }
+  .moon-halo { background: radial-gradient(circle, rgb(248 235 221 / 0.35) 0%, rgb(167 139 202 / 0.22) 30%, transparent 65%); }
+  .moon { filter: drop-shadow(0 0 28px rgb(167 139 202 / 0.55)) drop-shadow(0 0 60px rgb(248 235 221 / 0.35)); }
+  .moon-tex { fill: rgb(167 139 202 / 0.16); }
+  .scene-night .cloud path { fill: rgb(52 48 82 / 0.55); stroke: rgb(167 139 202 / 0.45); }
+  .scene-night .m-far { fill: #4a4370; }
+  .scene-night .m-mid { fill: #353057; }
+  .scene-night .m-near { fill: #1d1c36; }
+  .scene-night .pagoda { fill: #26244a; }
+  .fog { background: linear-gradient(180deg, transparent, rgb(248 235 221 / 0.1) 50%, transparent); filter: blur(14px); }
+  .fog-1 { animation: ns-fog 40s ease-in-out infinite alternate; }
+  .fog-2 { animation: ns-fog 55s ease-in-out infinite alternate-reverse; }
+  .scene-night .branch { opacity: 0.9; filter: drop-shadow(0 4px 10px rgb(34 33 61 / 0.25)); }
+  .scene-night .wood { stroke: #15142a; }
+  .scene-night .petal-a { fill: #c49abf; opacity: 0.92; }
+  .scene-night .petal-b { fill: #a78bca; opacity: 0.92; }
+  .scene-night .bloom-core { fill: #f2c38b; }
+  .scene-night .lantern-swing { opacity: 0.7; }
+  .scene-night .cord { stroke: #6b5a78; }
+  .scene-night .cap { fill: #2b2440; }
+  .scene-night .rib { stroke: rgb(140 70 40 / 0.35); }
+  .scene-night .tassel { fill: #b0574a; stroke: #b0574a; }
+  .scene-night .tone-0 { background: linear-gradient(135deg, #c49abf, #a78bca); }
+  .scene-night .tone-1 { background: linear-gradient(135deg, #e3c6df, #c49abf); }
+  .scene-night .tone-2 { background: linear-gradient(135deg, #b9a0d9, #8054c7); }
+
+  /* ── Móvil: decoración discreta para no interferir con la lectura ── */
+  @media (max-width: 639px) {
+    .decor { opacity: 0.7; }
+    .lantern-swing { display: none; }
+    .branch { width: 150px; }
+    .scene-day .branch, .scene-night .branch { opacity: 0.5; }
+    .sakura-petal.alt { display: none; }
+  }
+
+  @keyframes ns-twinkle { 0%, 100% { opacity: 0.315; } 50% { opacity: 0.9; } }
+  @keyframes ns-cloud { from { transform: translateX(-3vw); } to { transform: translateX(5vw); } }
+  @keyframes ns-fog { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+  @keyframes ns-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+</style>
+
+<script>
+  let raf = 0
+  const update = () => {
+    raf = 0
+    const y = `translate3d(0, ${Math.min(window.scrollY * 0.06, 120).toFixed(1)}px, 0)`
+    document.querySelectorAll<HTMLElement>("[data-moon]").forEach((el) => (el.style.transform = y))
+  }
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.addEventListener("scroll", onScroll, { passive: true })
+    document.addEventListener("astro:page-load", update)
+  }
+</script>

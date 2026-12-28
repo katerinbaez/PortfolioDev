@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "@/layouts/Layout.astro"
+import Hero from "@/components/Hero.astro"
+import Projects from "@/components/projects.astro"
+import AboutMe from "@/components/AboutMe.astro"
+import Skills from "@/components/Skills.astro"
+import Contact from "@/components/Contact.astro"
+import SectionContainer from "@/components/SectionContainer.astro"
+import TitleSection from "@/components/TitleSection.astro"
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Katerin Baez — Desarrolladora Fullstack | Web & Móvil"
+  description="Portafolio de Katerin Johana Baez Florez, desarrolladora Fullstack y tecnóloga en Sistemas Informáticos (UTS) en Bucaramanga, Colombia. Experiencias web y apps móviles con React, React Native, Expo, Spring Boot, Node.js y bases de datos."
+>
+  <Hero />
+
+  <SectionContainer id="sobre-mi">
+    <TitleSection eyebrow="01 — Sobre mí">Un poco de mí</TitleSection>
+    <AboutMe />
+  </SectionContainer>
+
+  <SectionContainer id="stack">
+    <TitleSection eyebrow="02 — Stack">Herramientas que domino</TitleSection>
+    <Skills />
+  </SectionContainer>
+
+  <SectionContainer id="proyectos">
+    <TitleSection eyebrow="03 — Proyectos">Cosas que he construido</TitleSection>
+    <Projects />
+  </SectionContainer>
+
+  <SectionContainer id="contacto">
+    <Contact />
+  </SectionContainer>
 </Layout>

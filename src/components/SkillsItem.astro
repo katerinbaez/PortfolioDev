@@ -1,0 +1,26 @@
+---
+interface Props {
+  name: string
+  icon: string
+  color?: "rosa" | "violeta" | "mango" | "menta" | "cielo" | "lavanda" | "malva"
+}
+const { name, icon, color = "lavanda" } = Astro.props
+---
+
+<li>
+  <span class="chip skill max-w-full gap-2 break-words border-lavanda/25 bg-indigo/[0.07] py-1.5 pr-3 pl-1.5 text-sm text-fg backdrop-blur-sm dark:bg-noche/55" style={`--c: var(--color-${color})`}>
+    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-luna text-base ring-1 ring-lavanda/25 dark:bg-noche/80 [&_i]:leading-none [&_img]:size-5 [&_img]:object-contain dark:[&_img[alt=Expo]]:invert" aria-hidden="true" set:html={icon} />
+    {name}
+  </span>
+</li>
+
+<style>
+  .skill {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+  }
+  .skill:hover {
+    transform: translateY(-3px);
+    border-color: var(--c);
+    box-shadow: 0 10px 22px -14px var(--c);
+  }
+</style>
