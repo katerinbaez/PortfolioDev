@@ -1,0 +1,56 @@
+---
+import Sparkle from "./Sparkle.astro"
+import GitHub from "./icons/GitHub.astro"
+import LinkedIn from "./icons/LinkedIn.astro"
+import Instagram from "./icons/Instagram.astro"
+import { SITE } from "../data/site"
+
+const year = new Date().getFullYear()
+const socials = [
+  { href: SITE.github, label: "GitHub", Icon: GitHub },
+  { href: SITE.linkedin, label: "LinkedIn", Icon: LinkedIn },
+  { href: SITE.instagram, label: "Instagram", Icon: Instagram },
+]
+---
+
+<footer class="relative mx-auto max-w-6xl px-5 pt-4 pb-10 md:px-8">
+  <svg class="h-10 w-full text-violeta/40 dark:text-lavanda/40" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 39 L80 26 L130 32 L210 12 L270 28 L330 20 L400 34 L470 16 L520 26 L600 6 L660 24 L730 18 L800 32 L880 14 L940 26 L1010 20 L1080 33 L1140 22 L1200 30" stroke="currentColor" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    <path d="M0 39 L120 34 L200 37 L320 30 L440 37 L560 32 L700 37 L820 31 L960 36 L1080 32 L1200 38" stroke="currentColor" stroke-width="1" opacity="0.6" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="h-px w-full bg-gradient-to-r from-transparent via-lavanda/50 to-transparent"></div>
+  <div class="flex flex-col gap-8 pt-10 md:flex-row md:items-end md:justify-between">
+    <div class="flex flex-col gap-2">
+      <p class="flex items-center gap-2 font-display text-3xl font-semibold italic tracking-tight text-fg">
+        Katerin Baez
+        <Sparkle size={14} class="text-violeta dark:text-lavanda" twinkle />
+      </p>
+      <p class="max-w-sm text-sm text-muted">
+        Diseñado y desarrollado con cariño desde Bucaramanga, Colombia
+      </p>
+    </div>
+    <ul class="flex flex-wrap gap-2">
+      {
+        socials.map(({ href, label, Icon }) => (
+          <li>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="chip px-3 py-1.5 text-sm [&_svg]:size-4 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-lavanda/60 hover:shadow-[0_8px_20px_-12px_rgb(var(--glow)/0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta dark:focus-visible:outline-lavanda"
+            >
+              <Icon aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="mt-10 flex items-center justify-between text-xs text-muted">
+    <span>© {year} Katerin Baez</span>
+    <a href="#top" class="rounded-full px-2 py-1 transition-colors hover:text-malva dark:hover:text-luna focus-visible:outline-2 focus-visible:outline-violeta dark:focus-visible:outline-lavanda">
+      Volver arriba ↑
+    </a>
+  </div>
+</footer>

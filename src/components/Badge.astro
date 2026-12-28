@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string
+  style?: string
+}
+const { class: className = "", style } = Astro.props
+---
+
+<span class:list={["chip", className]} style={style}>
+  <span class="relative flex size-2">
+    <span class="absolute inline-flex size-full animate-ping rounded-full bg-violeta opacity-50 dark:bg-lavanda"></span>
+    <span class="relative inline-flex size-2 rounded-full bg-violeta shadow-[0_0_6px_var(--color-lavanda)] dark:bg-lavanda"></span>
+  </span>
+  <slot />
+</span>

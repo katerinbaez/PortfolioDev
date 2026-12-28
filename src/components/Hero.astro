@@ -1,0 +1,222 @@
+---
+import Badge from "./Badge.astro"
+import LinkButton from "./LinkButton.astro"
+import SocialPill from "./SocialPill.astro"
+import Sparkle from "./Sparkle.astro"
+import Mail from "./icons/Mail.astro"
+import LinkedIn from "./icons/LinkedIn.astro"
+import GitHub from "./icons/GitHub.astro"
+import Instagram from "./icons/Instagram.astro"
+import { SITE, MAILTO } from "@/data/site"
+import { MARQUEE } from "@/data/skills"
+
+const find = (n: string) => MARQUEE.find((s) => s.name === n)
+const CHIPS = [
+  { skill: find("React"), pos: "top-10 left-0", r: "-4deg", delay: "0s" },
+  { skill: find("Spring Boot"), pos: "top-1/2 right-0", r: "3deg", delay: "-2.3s" },
+  { skill: find("Expo"), pos: "bottom-20 left-1", r: "-2deg", delay: "-4.6s" },
+]
+const WORDS = ["experiencias web", "apps móviles", "productos con propósito"]
+const ROW = [...MARQUEE, ...MARQUEE]
+---
+
+<section id="inicio" class="relative mx-auto max-w-7xl overflow-x-clip px-5 pt-32 pb-16 md:px-10">
+  <div class="grid min-h-[calc(100svh-8rem)] grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10">
+    <!-- Columna del nombre: zona propia, nada se posiciona encima -->
+    <div class="relative z-30 min-w-0">
+      <Badge>Disponible para nuevos proyectos</Badge>
+
+      <h1 class="mt-6 font-display text-[clamp(2.25rem,10vw,5.5rem)] leading-[1.05] font-semibold tracking-tight break-words lg:leading-[1.02]">
+        <span class="block">Hola, soy</span>
+        <span class="block">
+          <span class="text-gradient">{SITE.name}</span><Sparkle
+            size={28}
+            color="var(--color-mango)"
+            twinkle
+            class="ml-2 -translate-y-5 align-middle sm:ml-3 sm:-translate-y-8"
+          />
+        </span>
+      </h1>
+
+      <p class="mt-6 text-lg font-medium sm:text-xl">
+        <span class="sr-only">Creo {WORDS.join(", ")}.</span>
+        <span aria-hidden="true">
+          Creo
+          <span class="rotator font-semibold">
+            {WORDS.map((w) => <span class="text-gradient">{w}</span>)}
+          </span>
+        </span>
+      </p>
+
+      <p class="mt-4 max-w-xl leading-relaxed text-muted">
+        Desarrolladora Fullstack y tecnóloga en Sistemas Informáticos (UTS) en Bucaramanga, Colombia.
+        Diseño y construyo productos web y móviles de punta a punta, cuidando cada detalle.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#proyectos" class="jelly focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violeta" data-magnetic>
+          Ver proyectos
+          <span aria-hidden="true">→</span>
+        </a>
+        <LinkButton href={MAILTO} variant="ghost">
+          <Mail class="size-4" aria-hidden="true" /> Escríbeme
+        </LinkButton>
+      </div>
+
+      <nav aria-label="Redes sociales" class="mt-7 flex flex-wrap gap-2">
+        <SocialPill href={MAILTO}><Mail class="size-4" aria-hidden="true" /> Email</SocialPill>
+        <SocialPill href={SITE.linkedin}><LinkedIn class="size-4" aria-hidden="true" /> LinkedIn</SocialPill>
+        <SocialPill href={SITE.github}><GitHub class="size-4" aria-hidden="true" /> GitHub</SocialPill>
+        <SocialPill href={SITE.instagram}><Instagram class="size-4" aria-hidden="true" /> Instagram</SocialPill>
+      </nav>
+    </div>
+
+    <!-- Columna de la photocard: todo lo decorativo vive dentro de esta zona -->
+    <div class="relative z-0 isolate mx-auto w-full max-w-[18rem] px-6 py-6 sm:max-w-sm sm:px-10">
+      <!-- Halo lunar detrás de la tarjeta -->
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style="background: radial-gradient(circle, color-mix(in srgb, var(--color-luna) 55%, transparent) 0%, rgb(var(--glow) / 0.35) 38%, color-mix(in srgb, var(--color-malva) 12%, transparent) 62%, transparent 72%); filter: blur(6px)"
+        aria-hidden="true"
+      ></div>
+      <div class="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-lavanda/25" aria-hidden="true"></div>
+
+      <Sparkle size={18} color="var(--color-malva)" twinkle class="absolute top-0 right-10 max-sm:hidden" />
+      <Sparkle size={12} color="var(--color-lavanda)" twinkle class="absolute top-1/3 left-1 max-sm:hidden [animation-delay:-1s]" />
+      <Sparkle size={14} color="var(--color-mango)" twinkle class="absolute right-2 bottom-6 max-sm:hidden [animation-delay:-2s]" />
+
+      <figure
+        class="photocard relative aspect-[3/4] rounded-[2rem] border border-lavanda/40 bg-indigo/55 p-3 shadow-[0_0_60px_rgb(var(--glow)/0.35)] backdrop-blur-md"
+        data-tilt
+      >
+        <!-- Marco interior fino -->
+        <span class="pointer-events-none absolute inset-1.5 z-10 rounded-[1.75rem] border border-luna/30" aria-hidden="true"></span>
+        <!-- Ramita de cerezo y arco de luna asomando por la esquina -->
+        <svg class="pointer-events-none absolute -top-5 -right-5 z-20 size-16 drop-shadow-[0_0_10px_rgb(var(--glow)/0.55)] sm:-top-7 sm:-right-7 sm:size-24" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+          <path d="M70 10a22 22 0 1 0 16 30 17 17 0 1 1-16-30z" class="fill-cielo dark:fill-luna" opacity=".9" />
+          <path d="M92 30C76 34 62 44 50 58c-6 7-12 13-22 18" class="stroke-malva/70 dark:stroke-[#6b5a7a]" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M62 46c-2-7 0-12 4-16M44 64c-6-2-10-1-14 2" class="stroke-malva/70 dark:stroke-[#6b5a7a]" stroke-width="1.6" stroke-linecap="round" />
+          <g class="fill-malva">
+            <circle cx="66" cy="29" r="4.5" /><circle cx="71" cy="33" r="4" /><circle cx="64" cy="35" r="3.6" />
+          </g>
+          <g class="fill-lavanda">
+            <circle cx="30" cy="66" r="4.2" /><circle cx="25" cy="70" r="3.6" /><circle cx="32" cy="72" r="3.4" />
+            <circle cx="52" cy="56" r="3.2" />
+          </g>
+          <g class="fill-luna"><circle cx="67" cy="32" r="1.4" /><circle cx="29" cy="69" r="1.2" /></g>
+        </svg>
+        <div class="relative size-full overflow-hidden rounded-[1.5rem]">
+          <img
+            src="/img.jpg"
+            alt={SITE.fullName}
+            class="size-full object-cover"
+            width="600"
+            height="800"
+            fetchpriority="high"
+          />
+          <div class="holo pointer-events-none absolute inset-0 mix-blend-soft-light" aria-hidden="true"></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noche/90 via-noche/35 to-transparent px-4 pt-12 pb-4 text-luna">
+            <p class="text-sm font-semibold tracking-tight">{SITE.name} · Fullstack Developer</p>
+            <p class="mt-0.5 text-[11px] tracking-wide text-luna/85">Bucaramanga, CO · 2026</p>
+          </figcaption>
+        </div>
+      </figure>
+
+      {
+        CHIPS.map(({ skill, pos, r, delay }) =>
+          skill && (
+            <span
+              class:list={["absolute z-10 hidden animate-float sm:inline-flex items-center gap-1.5 rounded-full border border-lavanda/25 bg-noche/75 py-1.5 pr-3 pl-2 text-[13px] font-medium text-luna shadow-[0_10px_30px_-12px_color-mix(in_srgb,var(--color-noche)_70%,transparent)] backdrop-blur-md dark:bg-noche/60 [&_img]:size-4 [&_img[alt=Expo]]:invert", pos]}
+              style={`--r:${r}; animation-delay:${delay}`}
+              aria-hidden="true"
+            >
+              <span class="grid size-6 place-items-center rounded-full bg-indigo/80 text-sm ring-1 ring-lavanda/25" set:html={skill.icon} />
+              {skill.name}
+            </span>
+          ),
+        )
+      }
+    </div>
+  </div>
+
+  <div
+    class="soft-card mt-12 overflow-hidden py-4"
+    style="border-radius:9999px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);"
+  >
+    <ul class="flex w-max animate-marquee gap-8 pr-8 hover:[animation-play-state:paused]" aria-label="Tecnologías">
+      {
+        ROW.map((s, i) => (
+          <li class="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-muted [&_img]:size-5 dark:[&_img[alt=Expo]]:invert" aria-hidden={i >= MARQUEE.length ? "true" : undefined}>
+            <span class="text-lg" set:html={s.icon} aria-hidden="true" />
+            {s.name}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rotator {
+    display: inline-grid;
+    vertical-align: bottom;
+    overflow: hidden;
+    max-width: 100%;
+    padding-block: 0.1em;
+  }
+  .rotator > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: rotate-word 9s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  }
+  .rotator > span:first-child { opacity: 1; }
+  .rotator > span:nth-child(2) { animation-delay: 3s; }
+  .rotator > span:nth-child(3) { animation-delay: 6s; }
+  @keyframes rotate-word {
+    /* 3 palabras x 3s: cada una entra, se queda y sale por completo
+       ANTES de que entre la siguiente (sale en 30%, la siguiente entra en 33.3%) */
+    0% { opacity: 0; transform: translateY(40%); }
+    4%, 26% { opacity: 1; transform: none; }
+    30%, 100% { opacity: 0; transform: translateY(-40%); }
+  }
+
+  .holo {
+    opacity: 0.35;
+    background: conic-gradient(
+      from var(--ha, 0deg) at var(--hx, 50%) var(--hy, 50%),
+      var(--color-malva),
+      var(--color-lavanda),
+      var(--color-luna),
+      var(--color-violeta),
+      var(--color-malva)
+    );
+    transition: opacity 0.4s;
+  }
+  .photocard:hover .holo { opacity: 0.55; }
+</style>
+
+<script>
+  function initHolo() {
+    document.querySelectorAll<HTMLElement>(".photocard").forEach((card) => {
+      if (card.dataset.holo) return
+      card.dataset.holo = "1"
+      const holo = card.querySelector<HTMLElement>(".holo")
+      if (!holo) return
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect()
+        const x = ((e.clientX - r.left) / r.width) * 100
+        const y = ((e.clientY - r.top) / r.height) * 100
+        holo.style.setProperty("--hx", `${x}%`)
+        holo.style.setProperty("--hy", `${y}%`)
+        holo.style.setProperty("--ha", `${(x + y) * 1.8}deg`)
+      })
+      card.addEventListener("pointerleave", () => {
+        holo.style.removeProperty("--hx")
+        holo.style.removeProperty("--hy")
+        holo.style.removeProperty("--ha")
+      })
+    })
+  }
+  initHolo()
+  document.addEventListener("astro:page-load", initHolo)
+</script>

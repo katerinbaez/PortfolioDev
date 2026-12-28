@@ -1,0 +1,52 @@
+---
+import Layout from "../layouts/Layout.astro"
+import SectionContainer from "../components/SectionContainer.astro"
+import Sparkle from "../components/Sparkle.astro"
+import Badge from "../components/Badge.astro"
+import SocialPill from "../components/SocialPill.astro"
+import LinkButton from "../components/LinkButton.astro"
+import TitleSection from "../components/TitleSection.astro"
+import GitHub from "../components/icons/GitHub.astro"
+import LinkedIn from "../components/icons/LinkedIn.astro"
+import { SITE, MAILTO } from "../data/site"
+---
+
+<Layout title="Componentes · Katerin Baez" description="Muestra de componentes Aurora Seoul.">
+  <SectionContainer class="pt-36">
+    <TitleSection eyebrow="00 — Componentes">Piezas del <span class="text-gradient">sistema</span></TitleSection>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="soft-card spotlight reveal space-y-5 p-7">
+        <h3 class="font-display text-lg font-bold">Sparkle</h3>
+        <div class="flex flex-wrap items-center gap-6">
+          <Sparkle size={12} class="text-rosa" />
+          <Sparkle class="text-violeta" twinkle />
+          <Sparkle size={24} color="var(--color-mango)" twinkle />
+          <Sparkle size={36} class="text-cielo" />
+        </div>
+      </div>
+
+      <div class="soft-card spotlight reveal space-y-5 p-7" style="--d:80ms">
+        <h3 class="font-display text-lg font-bold">Badge</h3>
+        <Badge>Disponible para proyectos</Badge>
+      </div>
+
+      <div class="soft-card spotlight reveal space-y-5 p-7" style="--d:160ms">
+        <h3 class="font-display text-lg font-bold">SocialPill</h3>
+        <div class="flex flex-wrap gap-2">
+          <SocialPill href={SITE.github}><GitHub /> GitHub</SocialPill>
+          <SocialPill href={SITE.linkedin}><LinkedIn /> LinkedIn</SocialPill>
+        </div>
+      </div>
+
+      <div class="soft-card spotlight reveal space-y-5 p-7" style="--d:240ms">
+        <h3 class="font-display text-lg font-bold">LinkButton</h3>
+        <div class="flex flex-wrap gap-3">
+          <LinkButton href={MAILTO}>Hablemos</LinkButton>
+          <LinkButton href={SITE.github} variant="ghost"><GitHub /> Código</LinkButton>
+          <LinkButton href="/" variant="ghost" target="_self">Inicio</LinkButton>
+        </div>
+      </div>
+    </div>
+  </SectionContainer>
+</Layout>

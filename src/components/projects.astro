@@ -1,0 +1,193 @@
+---
+import LinkButton from "./LinkButton.astro"
+import GitHub from "./icons/GitHub.astro"
+import Link from "./icons/Link.astro"
+import { PROJECTS } from "@/data/projects"
+
+const team = PROJECTS.filter((p) => p.company)
+const own = PROJECTS.filter((p) => !p.company)
+
+/* Clases estáticas para que Tailwind genere los colores */
+const DOT = { rosa: "bg-rosa", violeta: "bg-violeta", mango: "bg-mango", menta: "bg-menta", cielo: "bg-cielo" } as const
+const tint = (c: string, pct = 15) => `background: color-mix(in oklab, var(--color-${c}) ${pct}%, transparent)`
+
+const FILTERS = [
+  { id: "all", label: "Todos" },
+  { id: "web", label: "Web" },
+  { id: "mobile", label: "Móvil" },
+]
+---
+
+<!-- a) En equipo -->
+<div class="reveal mb-6 flex flex-wrap items-center gap-3">
+  <h3 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">En equipo · IMEBU</h3>
+  <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+</div>
+
+<div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+  {
+    team.map((p, i) => (
+      <article class="soft-card spotlight reveal group border-lavanda/20 transition-[transform,border-color,box-shadow] duration-500 hover:border-lavanda/50 hover:shadow-[0_0_44px_-10px_rgb(var(--glow)/0.5)] dark:bg-indigo/70 p-4 sm:p-5" style={`--d:${i * 120}ms`}>
+        <div class="overflow-hidden rounded-[1.25rem] border border-lavanda/20 bg-noche" data-tilt>
+          <div class="flex items-center gap-1.5 border-b border-lavanda/15 bg-indigo px-4 py-2.5" aria-hidden="true">
+            <span class="size-2.5 rounded-full bg-malva" />
+            <span class="size-2.5 rounded-full bg-mango" />
+            <span class="size-2.5 rounded-full bg-lavanda" />
+            <span class="ml-3 h-4 flex-1 rounded-full bg-luna/10" />
+          </div>
+          <div class="flex aspect-[2/1] items-center justify-center overflow-hidden bg-noche/60 p-2 sm:p-3">
+            <img
+              src={p.image}
+              alt={`Captura de ${p.title}`}
+              loading="lazy"
+              decoding="async"
+              class="size-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+        </div>
+        <div class="px-2 pt-5 pb-2">
+          <span class="chip border-lavanda/20 bg-indigo/[0.06] text-muted backdrop-blur-sm dark:bg-noche/50">
+            <span class:list={["size-2 rounded-full", DOT[p.color]]} aria-hidden="true" />
+            Proyecto de equipo · {p.company}
+          </span>
+          <h4 class="mt-4 font-display text-2xl font-semibold tracking-tight break-words sm:text-3xl">{p.title}</h4>
+          <p class="mt-2 leading-relaxed text-muted">{p.description}</p>
+          <p class="mt-4 rounded-2xl border border-lavanda/20 bg-card px-4 py-3 dark:bg-noche/45 text-sm font-medium text-fg">
+            Desarrollado en equipo en {p.company} — participé como desarrolladora.
+          </p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Etiquetas">
+            {p.tags.map((t) => <li class="chip border-lavanda/20 bg-indigo/[0.06] text-muted backdrop-blur-sm dark:bg-noche/50">{t}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<!-- b) Proyectos propios -->
+<div class="reveal mt-20 mb-6 flex flex-wrap items-center justify-between gap-4">
+  <h3 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Proyectos propios</h3>
+  <div class="flex flex-wrap gap-1 rounded-full border border-lavanda/20 bg-card p-1 backdrop-blur-sm dark:bg-noche/50" role="group" aria-label="Filtrar proyectos">
+    {
+      FILTERS.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.id}
+          aria-pressed={i === 0 ? "true" : "false"}
+          class="min-h-11 rounded-full px-4 py-1.5 text-sm font-semibold sm:min-h-0 text-muted transition-[background-color,color,transform] duration-300 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta active:scale-95 aria-pressed:bg-fg aria-pressed:text-bg"
+        >
+          {f.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3" id="own-projects">
+  {
+    own.map((p, i) => (
+      <li class="project reveal transition-[opacity,transform] duration-300" data-type={p.type} style={`--d:${(i % 3) * 100}ms`}>
+        <article class="soft-card spotlight group flex h-full flex-col border-lavanda/20 transition-[transform,border-color,box-shadow] duration-500 hover:border-lavanda/50 hover:shadow-[0_0_44px_-10px_rgb(var(--glow)/0.5)] dark:bg-indigo/70 p-4">
+          <div class="relative grid h-72 place-items-center sm:h-80 overflow-hidden rounded-[1.4rem]" style={tint(p.color, p.type === "mobile" ? 15 : 10)}>
+            {p.type === "mobile" ? (
+              <div class="relative h-[15.5rem] max-w-full aspect-[9/19.5] rounded-[2.2rem] sm:h-[17.5rem] bg-noche p-1.5 shadow-[0_25px_50px_-20px_color-mix(in_srgb,var(--color-noche)_70%,transparent)] ring-1 ring-lavanda/25 transition-transform duration-500 group-hover:-translate-y-1.5" data-tilt>
+                <span class="absolute top-3 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-noche" aria-hidden="true" />
+                <div class="size-full overflow-hidden rounded-[1.8rem] bg-indigo">
+                  <img src={p.image} alt={`Captura de ${p.title}`} loading="lazy" decoding="async" class="size-full object-cover object-top" />
+                </div>
+              </div>
+            ) : (
+              <div class="relative isolate w-[88%] max-w-full">
+                <div
+                  class="absolute -inset-4 -z-10 rounded-[2rem] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60"
+                  style={`background: var(--color-${p.color})`}
+                  aria-hidden="true"
+                />
+                <div class="overflow-hidden rounded-xl border border-lavanda/20 bg-noche shadow-[0_20px_40px_-20px_color-mix(in_srgb,var(--color-noche)_70%,transparent)]" data-tilt>
+                  <div class="flex items-center gap-1 border-b border-lavanda/15 bg-indigo px-3 py-2" aria-hidden="true">
+                    <span class="size-2 rounded-full bg-malva" />
+                    <span class="size-2 rounded-full bg-mango" />
+                    <span class="size-2 rounded-full bg-lavanda" />
+                  </div>
+                  <div class="aspect-[16/10] overflow-hidden">
+                    <img
+                      src={p.image}
+                      alt={`Captura de ${p.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      class="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="flex flex-1 flex-col px-2 pt-5 pb-2">
+            <div class="flex items-center gap-2 text-xs font-medium text-muted">
+              <span class:list={["size-2 rounded-full", DOT[p.color]]} aria-hidden="true" />
+              {p.type === "mobile" ? "App móvil" : "Web"}
+            </div>
+            <h4 class="mt-2 font-display text-2xl font-semibold tracking-tight break-words">{p.title}</h4>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologías">
+              {p.tags.map((t) => <li class="chip border-lavanda/20 bg-indigo/[0.06] text-muted backdrop-blur-sm dark:bg-noche/50">{t}</li>)}
+            </ul>
+            <div class="mt-auto flex flex-wrap gap-2 pt-6">
+              {p.github && (
+                <LinkButton href={p.github} variant="ghost" aria-label={`Código de ${p.title} en GitHub`}>
+                  <GitHub class="size-4" aria-hidden="true" /> Código
+                </LinkButton>
+              )}
+              {p.link && (
+                <LinkButton href={p.link} variant="solid" aria-label={`Demo de ${p.title}`}>
+                  <Link class="size-4" aria-hidden="true" /> Demo
+                </LinkButton>
+              )}
+            </div>
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  function initFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]")
+    const items = document.querySelectorAll<HTMLElement>("#own-projects .project")
+    buttons.forEach((btn) => {
+      if (btn.dataset.ready) return
+      btn.dataset.ready = "1"
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)))
+        items.forEach((el) => {
+          const show = f === "all" || el.dataset.type === f
+          if (show) {
+            if (el.hidden) {
+              el.style.opacity = "0"
+              el.style.transform = "scale(0.96)"
+              el.hidden = false
+            }
+            el.classList.add("in")
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                el.style.opacity = ""
+                el.style.transform = ""
+              }),
+            )
+          } else {
+            el.style.opacity = "0"
+            el.style.transform = "scale(0.96)"
+            window.setTimeout(() => {
+              if (el.style.opacity === "0") el.hidden = true
+            }, 280)
+          }
+        })
+      })
+    })
+  }
+  initFilter()
+  document.addEventListener("astro:page-load", initFilter)
+</script>
