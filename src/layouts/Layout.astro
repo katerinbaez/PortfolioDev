@@ -17,7 +17,9 @@ const { title, description } = Astro.props
 
 // URLs absolutas (site definido en astro.config.mjs) para crawlers como WhatsApp
 const canonical = new URL(Astro.url.pathname, Astro.site).href
-const ogImage = new URL("/og-image.jpg", Astro.site).href
+// og:image cuadrada (WhatsApp la muestra completa); twitter:image horizontal 1200x630
+const ogImage = new URL("/og-1200x1200.jpg", Astro.site).href
+const twitterImage = new URL("/og-image.jpg", Astro.site).href
 const ogImageAlt = "Katerin Baez — Desarrolladora Fullstack | Web & Móvil, con estética oriental de cerezos y luna"
 ---
 
@@ -40,14 +42,14 @@ const ogImageAlt = "Katerin Baez — Desarrolladora Fullstack | Web & Móvil, co
     <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={twitterImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <meta name="theme-color" content="#22213d" />
