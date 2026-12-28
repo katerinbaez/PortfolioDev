@@ -14,7 +14,7 @@ export const SKILLS: { category: string; emoji: string; blurb: string; items: Sk
       { name: "JavaScript", icon: dev("javascript-plain") },
       { name: "React", icon: dev("react-original") },
       { name: "Bootstrap", icon: dev("bootstrap-plain") },
-      { name: "Astro", icon: img("/favicon.svg", "Astro") },
+      { name: "Astro", icon: img("/astro.svg", "Astro") },
     ],
   },
   {
