@@ -12,7 +12,7 @@ Portafolio personal de **Katerin Johana Baez Florez**, desarrolladora Fullstack 
 ## Forma de trabajo
 - Directo al grano, mínimo de tokens: leer solo lo necesario, ediciones puntuales, sin resúmenes largos.
 - Trabajar siempre con agentes dirigidos (en paralelo, por archivos distintos, con prompts precisos); el agente principal coordina y verifica con `npm run build`.
-- No hacer commit/push sin que Katerin lo pida (push a `main` = deploy en Netlify).
+- No hacer commit/push sin que Katerin lo pida. Cuando lo pida: directo a `main` (sin ramas ni PR); push a `main` = deploy en Netlify.
 
 ## Stack
 - Astro 5, TypeScript strict, alias `@/*` → `src/*`, `ClientRouter`.
