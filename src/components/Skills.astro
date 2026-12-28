@@ -1,0 +1,30 @@
+---
+import SkillsItem from "./SkillsItem.astro"
+import { SKILLS } from "@/data/skills"
+
+const COLORS = ["lavanda", "violeta", "malva"] as const
+---
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  {
+    SKILLS.map((group, i) => {
+      const color = COLORS[i % COLORS.length]
+      return (
+        <article class="soft-card spotlight reveal relative min-w-0 overflow-hidden border-lavanda/20 p-6 sm:p-7 dark:bg-indigo/55" style={`--d:${i * 100}ms`}>
+          <span
+            class="absolute inset-x-0 top-0 h-[3px]"
+            style={`background: linear-gradient(90deg, var(--color-${color}), color-mix(in oklab, var(--color-${color}) 35%, transparent))`}
+            aria-hidden="true"
+          />
+          <h3 class="font-display text-2xl font-semibold tracking-tight">{group.category}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{group.blurb}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <SkillsItem name={item.name} icon={item.icon} color={color} />
+            ))}
+          </ul>
+        </article>
+      )
+    })
+  }
+</div>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  size?: number
+  color?: string
+  class?: string
+  twinkle?: boolean
+}
+const { size = 16, color = "currentColor", class: className = "", twinkle = false } = Astro.props
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={color}
+  aria-hidden="true"
+  class:list={["inline-block shrink-0", !/(^|\s)text-/.test(className) && "text-violeta dark:text-luna", twinkle && "animate-twinkle", className]}
+>
+  <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"></path>
+</svg>

@@ -1,0 +1,26 @@
+---
+import { EXPERIENCE } from "@/data/site"
+const job = EXPERIENCE[0]
+---
+
+<div class="soft-card reveal mt-4 border-lavanda/20 p-7 sm:p-9 dark:bg-indigo/55" style="--d:150ms">
+  <h3 class="font-display text-2xl font-semibold tracking-tight">Trayectoria</h3>
+  <ol class="relative mt-6 space-y-8 border-l border-lavanda/30 pl-7">
+    <li class="relative">
+      <span class="absolute top-1.5 -left-[2.16rem] size-3 rounded-full bg-lavanda shadow-[0_0_12px_rgb(var(--glow)/0.8)] ring-4 ring-lavanda/20" aria-hidden="true"></span>
+      <p class="font-semibold break-words">{job.role} · {job.company}</p>
+      <p class="mt-0.5 text-sm text-muted">{job.companyFull}</p>
+      {job.period && <p class="mt-1 text-xs font-medium text-muted">{job.period}</p>}
+      <p class="mt-3 max-w-2xl leading-relaxed text-muted">{job.summary}</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="#proyectos" class="chip border-lavanda/25 text-fg pointer-coarse:min-h-11 pointer-coarse:px-4 transition-colors hover:text-violeta dark:bg-noche/55 dark:hover:text-lavanda focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta">Marketplace</a>
+        <a href="#proyectos" class="chip border-lavanda/25 text-fg pointer-coarse:min-h-11 pointer-coarse:px-4 transition-colors hover:text-violeta dark:bg-noche/55 dark:hover:text-lavanda focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta">Inventario</a>
+      </div>
+    </li>
+    <li class="relative">
+      <span class="absolute top-1.5 -left-[2.16rem] size-3 rounded-full bg-mango shadow-[0_0_12px_color-mix(in_srgb,var(--color-mango)_85%,transparent)] ring-4 ring-mango/20" aria-hidden="true"></span>
+      <p class="font-semibold break-words">Formación — Tecnología en Desarrollo de Sistemas Informáticos · UTS</p>
+      <p class="mt-0.5 text-sm text-muted">Unidades Tecnológicas de Santander, Bucaramanga</p>
+    </li>
+  </ol>
+</div>
